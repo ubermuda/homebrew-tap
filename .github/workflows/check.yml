@@ -1,0 +1,30 @@
+# Installs Boardie from this tap on macOS and Linux and runs it.
+name: Check
+on:
+  pull_request: { paths: [Formula/boardie.rb, scripts/update-boardie, .github/workflows/**] }
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      version: { type: string, description: The Boardie release to put in the formula first }
+permissions:
+  contents: read
+jobs:
+  boardie:
+    strategy:
+      fail-fast: false
+      matrix: { os: [macos-26, macos-26-intel, ubuntu-24.04, ubuntu-24.04-arm] }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@3d2e7cbe36ee0f57b6c53c886b8e7a3cdaf26de8 # 2026-12-23
+        id: brew
+      - if: inputs.version
+        run: scripts/update-boardie "$VERSION"
+        working-directory: ${{ steps.brew.outputs.repository-path }}
+      - run: brew install ubermuda/tap/boardie
+      - run: brew test ubermuda/tap/boardie
+      - run: brew audit --strict --online --formula ubermuda/tap/boardie
+      - run: brew style ubermuda/tap/boardie

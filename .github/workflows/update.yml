@@ -1,0 +1,49 @@
+# Puts new Boardie releases in the tap. Every hour it looks for one, and when there is,
+# it tries it on every system before it commits. Start it by hand to not wait.
+#
+# GitHub stops hourly runs in a repository without any commit for 60 days. A run by
+# hand still works then, and "Enable workflow" on the Actions page starts them again.
+name: Update Boardie
+on:
+  schedule: [{ cron: "17 * * * *" }]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: update-boardie
+jobs:
+  look:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.look.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - id: look
+        run: |
+          version=$(scripts/update-boardie)
+          git diff --quiet || echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  check:
+    needs: look
+    if: needs.look.outputs.version
+    uses: ./.github/workflows/check.yml
+    with: { version: "${{ needs.look.outputs.version }}" }
+
+  commit:
+    needs: [look, check]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.look.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: |
+          scripts/update-boardie "$VERSION"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Boardie $VERSION"
+          git push
