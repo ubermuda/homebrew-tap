@@ -10,22 +10,22 @@ class Boardie < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/ubermuda/boardie/releases/download/v0.19.0/boardie-cli_0.19.0_darwin_arm64.tar.gz"
-      sha256 "1258a3a96412a0912c77d290bec362f03807a79fd738cebf94f447cd62053149"
+      url "https://github.com/ubermuda/boardie/releases/download/v0.19.1/boardie-cli_0.19.1_darwin_arm64.tar.gz"
+      sha256 "995c388b0dc45fcbfb5d2060ee7da6d6ee4253c7a8e6ba797eb4b3968e255ebb"
     end
     on_intel do
-      url "https://github.com/ubermuda/boardie/releases/download/v0.19.0/boardie-cli_0.19.0_darwin_amd64.tar.gz"
-      sha256 "5322008038c37a0b9acb6c5e2ec105501d978e8cb00f9250d19126ac60f1cb20"
+      url "https://github.com/ubermuda/boardie/releases/download/v0.19.1/boardie-cli_0.19.1_darwin_amd64.tar.gz"
+      sha256 "c9a69f1ca1604f80be62896d335a636827561f1c84a6dd413f00b941e65b187c"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/ubermuda/boardie/releases/download/v0.19.0/boardie-cli_0.19.0_linux_arm64.tar.gz"
-      sha256 "1e9f6bb39e037aadc5f2765518512edc4f4acb12754f22caf1ecae88596bd689"
+      url "https://github.com/ubermuda/boardie/releases/download/v0.19.1/boardie-cli_0.19.1_linux_arm64.tar.gz"
+      sha256 "a935420d4be73247da2dfc8ffde83895a4d7223f1046f20862dbfadcd4290d21"
     end
     on_intel do
-      url "https://github.com/ubermuda/boardie/releases/download/v0.19.0/boardie-cli_0.19.0_linux_amd64.tar.gz"
-      sha256 "ba0dce4daed4751616d314df074195adf524e4dc2d543764951e79e92e894e35"
+      url "https://github.com/ubermuda/boardie/releases/download/v0.19.1/boardie-cli_0.19.1_linux_amd64.tar.gz"
+      sha256 "c10a16c2a5c56f3798c1ac51ca85df536e576a8fcb029fc6a5bf32136b351517"
     end
   end
 
